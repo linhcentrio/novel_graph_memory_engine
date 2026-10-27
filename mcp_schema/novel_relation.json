@@ -1,0 +1,1 @@
+{"name":"novel_relation","description":"Quan hệ giữa hai thực thể: số đoạn đồng xuất hiện, chương chung đầu tiên/nổi bật, cạnh ngữ nghĩa, đoạn văn bằng chứng.","parameters":{"properties":{"a":{"title":"A","type":"string"},"b":{"title":"B","type":"string"}},"required":["a","b"],"title":"novel_relationArguments","type":"object"}}

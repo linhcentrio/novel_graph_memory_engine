@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trạch Nhật Phi Thăng – Đọc Tóm Tắt Từng Chương (649 → Đại Kết Cục)</title>
+<link rel="stylesheet" href="/style.css">
+<style>
+  .layout{display:grid;grid-template-columns:320px 1fr;gap:20px;max-width:1400px;margin:0 auto;padding:20px}
+  .side{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;padding:12px}
+  .side a{display:block;padding:7px 10px;border-radius:8px;color:var(--text-muted);text-decoration:none;font-size:13px;cursor:pointer}
+  .side a:hover,.side a.on{background:rgba(212,175,55,.12);color:var(--gold-primary)}
+  .side .ep-no{color:var(--cyan-accent);font-weight:700;margin-right:6px}
+  .chap{background:var(--bg-card);border:1px solid var(--border-color);border-radius:12px;padding:20px 24px;margin-bottom:16px}
+  .chap h3{color:#fff;font-size:18px;margin-bottom:4px}
+  .chap .meta{color:var(--cyan-accent);font-size:12px;margin-bottom:10px}
+  .chap p{font-size:15.5px;line-height:1.85;color:#e2e8f0}
+  .chap .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px}
+  .ov{background:rgba(212,175,55,.08);border-left:3px solid var(--gold-primary);padding:12px 16px;border-radius:8px;margin-bottom:16px;color:#cbd5e1;font-style:italic}
+  .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+  .bar input{flex:1;min-width:220px;padding:11px 14px;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:10px;color:#fff}
+  .bar button{padding:10px 16px}
+  .pager{display:flex;justify-content:space-between;margin:20px 0}
+  @media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;max-height:260px}}
+</style>
+</head>
+<body>
+<header><div class="header-container">
+  <div class="logo-area"><div class="logo-icon">📖</div><div class="logo-title"><h1>TRẠCH NHẬT PHI THĂNG</h1><p id="stat">Đang tải…</p></div></div>
+  <nav class="nav-tabs"><a class="nav-tab-btn active" href="/reader.html" style="text-decoration:none">🔥 Đọc từng chương</a>
+  <a class="nav-tab-btn" href="/" style="text-decoration:none">🏠 Tổng hợp / FAQ / Kiếm tiền</a></nav>
+</div></header>
+<div class="layout">
+  <aside class="side" id="side"></aside>
+  <main>
+    <div class="bar">
+      <input id="q" placeholder="Tìm từ khóa (tên nhân vật, pháp bảo, sự kiện…) trong toàn bộ tóm tắt">
+      <input id="jump" type="number" min="648" max="3093" placeholder="Nhảy tới chương số…" style="max-width:190px">
+      <button class="copy-btn" id="go">Đi</button>
+    </div>
+    <div id="view"></div>
+    <div class="pager"><button class="copy-btn" id="prev">← Hồi trước</button><button class="copy-btn" id="next">Hồi sau →</button></div>
+  </main>
+</div>
+<script>
+const esc=s=>(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,cur=0,byEp={};
+fetch('/api/chapters').then(r=>r.json()).then(d=>{
+  D=d; d.chapters.forEach(c=>(byEp[c.ep_id]=byEp[c.ep_id]||[]).push(c));
+  document.getElementById('stat').textContent=`${d.episodes.length} hồi · ${d.chapters.length} chương tóm tắt (Ch.${d.chapters[0].chapter} → Ch.${d.chapters[d.chapters.length-1].chapter})`;
+  document.getElementById('side').innerHTML=d.episodes.map((e,i)=>`<a data-i="${i}"><span class="ep-no">Ch.${e.chapter_start}-${e.chapter_end}</span>${esc(e.title)}</a>`).join('');
+  document.getElementById('side').onclick=ev=>{const a=ev.target.closest('a');if(a)show(+a.dataset.i)};
+  const h=parseInt(location.hash.slice(1)); show(isNaN(h)?0:Math.max(0,d.episodes.findIndex(e=>h>=e.chapter_start&&h<=e.chapter_end)));
+});
+function card(c,hl){let s=esc(c.summary);if(hl)s=s.replace(new RegExp(hl.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi'),m=>`<mark>${m}</mark>`);
+  return `<div class="chap" id="c${c.chapter}"><h3>Chương ${c.chapter}: ${esc(c.title.replace(/^Chương \d+:\s*/,''))}</h3><div class="meta">Hồi: ${esc(c.ep_title)}</div><p>${s}</p>
+  <div class="tags">${(c.characters||[]).map(x=>`<span class="tag-char">👤 ${esc(x)}</span>`).join('')}${(c.items||[]).map(x=>`<span class="tag-artifact">⚔️ ${esc(x)}</span>`).join('')}</div></div>`}
+function show(i,jumpCh){cur=Math.min(Math.max(i,0),D.episodes.length-1);const e=D.episodes[cur];
+  document.querySelectorAll('#side a').forEach(a=>a.classList.toggle('on',+a.dataset.i===cur));
+  document.getElementById('view').innerHTML=`<div class="ov"><b>Hồi ${e.ep_id}: ${esc(e.title)}</b> (Ch.${e.chapter_start}-${e.chapter_end}) — ${esc(e.overview)}</div>`+(byEp[e.ep_id]||[]).map(c=>card(c)).join('');
+  if(jumpCh){const el=document.getElementById('c'+jumpCh);if(el)el.scrollIntoView({behavior:'smooth'})}else window.scrollTo(0,0);
+  const a=document.querySelector('#side a.on');if(a)a.scrollIntoView({block:'nearest'});history.replaceState(null,'','#'+e.chapter_start);}
+document.getElementById('prev').onclick=()=>show(cur-1);document.getElementById('next').onclick=()=>show(cur+1);
+function jump(){const n=+document.getElementById('jump').value;const i=D.episodes.findIndex(e=>n>=e.chapter_start&&n<=e.chapter_end);if(i>=0)show(i,n);else alert('Chưa có tóm tắt cho chương '+n)}
+document.getElementById('go').onclick=jump;document.getElementById('jump').onkeydown=e=>{if(e.key==='Enter')jump()};
+document.getElementById('q').oninput=e=>{const k=e.target.value.trim().toLowerCase();if(!k){show(cur);return}
+  const hits=D.chapters.filter(c=>(c.summary+' '+c.title+' '+(c.characters||[]).join(' ')+' '+(c.items||[]).join(' ')).toLowerCase().includes(k)).slice(0,60);
+  document.getElementById('view').innerHTML=`<div class="ov">${hits.length>=60?'60+':hits.length} chương khớp “${esc(k)}”</div>`+hits.map(c=>card(c,k)).join('');};
+</script>
+</body>
+</html>

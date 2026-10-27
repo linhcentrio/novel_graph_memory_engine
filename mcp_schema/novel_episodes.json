@@ -1,0 +1,1 @@
+{"name":"novel_episodes","description":"Danh sách hồi truyện (gộp từ tiêu đề chương) trong một dải chương — dùng để nắm mạch truyện nhanh.","parameters":{"properties":{"chapter_from":{"default":1,"title":"Chapter From","type":"integer"},"chapter_to":{"default":3093,"title":"Chapter To","type":"integer"}},"title":"novel_episodesArguments","type":"object"}}

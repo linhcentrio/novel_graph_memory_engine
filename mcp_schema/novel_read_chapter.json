@@ -1,0 +1,1 @@
+{"name":"novel_read_chapter","description":"Đọc nguyên văn một chương (1..3093).","parameters":{"properties":{"chapter":{"title":"Chapter","type":"integer"},"max_chars":{"default":12000,"title":"Max Chars","type":"integer"}},"required":["chapter"],"title":"novel_read_chapterArguments","type":"object"}}

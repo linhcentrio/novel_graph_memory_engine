@@ -1,0 +1,1 @@
+{"name":"novel_status","description":"Thống kê các tầng trí nhớ trong DB (đoạn văn, thực thể, cạnh, hồi, tóm tắt, nguồn seed/auto/agy).","parameters":{"properties":{},"title":"novel_statusArguments","type":"object"}}

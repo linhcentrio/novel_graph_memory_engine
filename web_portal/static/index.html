@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trạch Nhật Phi Thăng - Master Speed Reading Portal & Lore Bible</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Top Header Navigation -->
+  <header>
+    <div class="header-container">
+      <div class="logo-area">
+        <div class="logo-icon">⚡</div>
+        <div class="logo-title">
+          <h1>TRẠCH NHẬT PHI THĂNG</h1>
+          <p>Master Speed Reading Portal & Monetization Studio</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs">
+        <a class="nav-tab-btn active" href="/reader.html" style="text-decoration:none"><span>🔥</span> Đọc Từng Chương (649 - 3093)</a>
+        <button class="nav-tab-btn" data-tab="tab-episodes">
+          <span>⚡</span> Tra Cứu 1.038 Hồi Toàn Bộ
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-faq">
+          <span>❓</span> 50 Lore FAQ Cốt Lõi
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-monetization">
+          <span>💰</span> Kịch Bản Kiếm Tiền (TikTok/YT)
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-realms">
+          <span>👑</span> Ma Trận Cảnh Giới
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Areas -->
+  <main>
+
+    <!-- TAB 1: TỐC ĐỌC 1.038 HỒI (8 ĐẠI QUYỂN) -->
+    <section id="tab-episodes" class="tab-content active">
+      <div class="hero-banner">
+        <div class="hero-info">
+          <h2>⚡ Đọc Nhanh Gấp 10x - 100x Toàn Bộ Tác Phẩm</h2>
+          <p>
+            Hệ thống tóm tắt chuẩn xác 1.038 Hồi cốt truyện (tương đương 3.094 chương chữ).
+            Nắm trọn vẹn toàn bộ mạch biến thiên của Hứa Ứng từ thiếu niên bắt rắn ở Linh Lăng đến đỉnh cao Hỗn Độn Đạo Chủ, phá tan mọi xiềng xích của Thiên Đạo và Bỉ Ngạn.
+          </p>
+          <div class="stat-badges">
+            <span class="stat-pill" id="stat-total-episodes">1.038 Hồi Cốt Truyện</span>
+            <span class="stat-pill">8 Đại Quyển Sử Thi</span>
+            <span class="stat-pill">Hệ Thống Phân Cảnh S-Tier</span>
+            <span class="stat-pill">Zero Token Bloat</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Control Bar: Search & Book Chips -->
+      <div class="control-bar">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="episode-search-input" placeholder="Tìm kiếm hồi, chương, nhân vật, sự kiện (vd: Bắc Thần Tử, Chu Thiên Tử, Na Bành, Hỗn Độn...)...">
+        </div>
+        <div class="book-filter-tabs" id="book-filters">
+          <button class="book-chip active" data-book="all">Tất Cả (8 Quyển)</button>
+          <!-- Sẽ render động các Quyển từ app.js -->
+        </div>
+      </div>
+
+      <!-- Grid các hồi -->
+      <div class="episodes-grid" id="episodes-container">
+        <!-- Render động từ app.js -->
+        <div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">
+          Đang nạp dữ liệu 1.038 hồi từ CSDL Tối Ưu...
+        </div>
+      </div>
+
+      <!-- Pagination / Load More -->
+      <div style="text-align: center; margin-top: 30px;" id="load-more-wrapper">
+        <button id="load-more-btn" class="copy-btn" style="padding: 10px 24px; font-size: 14px;">Tải Thêm 48 Hồi Tiếp Theo</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: 50 LORE FAQ CỐT LÕI -->
+    <section id="tab-faq" class="tab-content">
+      <div class="hero-banner">
+        <div class="hero-info">
+          <h2>❓ 50 Câu Hỏi Cốt Lõi - Giải Mã Toàn Bộ Đại Lục Trạch Nhật</h2>
+          <p>
+            Toàn bộ các câu hỏi lớn nhất của độc giả về thân thế Hứa Ứng, chân tướng Na Pháp, bản chất Thần Linh, Bỉ Ngạn thu hoạch, và Đại Kết Cục Hỗn Độn được phân tích sắc bén, logic và đầy đủ.
+          </p>
+          <div class="stat-badges">
+            <span class="stat-pill">50 Trọng Điểm Tri Thức</span>
+            <span class="stat-pill">Phân Tích Đa Chiều</span>
+            <span class="stat-pill">Tư Liệu Làm Video Lý Thuyết</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-bar">
+        <div class="search-box" style="max-width: 600px; margin: 0 auto 20px auto;">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="faq-search-input" placeholder="Lọc câu hỏi FAQ (vd: Na pháp, Bỉ ngạn, Hứa Ứng, kết cục...)...">
+        </div>
+      </div>
+
+      <div class="faq-list" id="faq-container">
+        <!-- Render động từ app.js -->
+      </div>
+    </section>
+
+    <!-- TAB 3: MONETIZATION STUDIO -->
+    <section id="tab-monetization" class="tab-content">
+      <div class="hero-banner">
+        <div class="hero-info">
+          <h2>💰 Monetization Studio - Xưởng Khai Thác Nội Dung Kiếm Tiền</h2>
+          <p>
+            Trọn bộ kịch bản Video Shorts / TikTok viral 60s, Kịch bản Phân tích YouTube chuyên sâu 15-20 phút, và kế hoạch chuyển thể Webtoon / Truyện Tranh AI sinh lời cao. Copy kịch bản chỉ với 1 cú click!
+          </p>
+          <div class="stat-badges">
+            <span class="stat-pill">10 Kịch Bản Shorts Siêu Viral</span>
+            <span class="stat-pill">5 Kịch Bản YouTube Triệu View</span>
+            <span class="stat-pill">Kế Hoạch Khóa Nhân Diện 9:16</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="monetization-grid" id="monetization-container">
+        <!-- Render động từ app.js -->
+      </div>
+    </section>
+
+    <!-- TAB 4: MA TRẬN CẢNH GIỚI & PHÁP BẢO -->
+    <section id="tab-realms" class="tab-content">
+      <div class="hero-banner">
+        <div class="hero-info">
+          <h2>👑 Ma Trận Cảnh Giới & Hệ Thống Tu Chân Trạch Nhật</h2>
+          <p>
+            So sánh đối lập giữa hai trường phái: Khí Thao Cổ Đại (Luyện Khí Sĩ chính thống) và Lục Bí Na Pháp (Hệ thống gặt hái do Bỉ Ngạn cài cắm), cùng các tầng cấp Đạo Cảnh tối cao.
+          </p>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+        <div class="script-card">
+          <div class="script-title" style="color: var(--jade-primary);">🌱 1. Hệ Thống Khí Thao (Luyện Khí Sĩ Thể)</div>
+          <div class="script-content-box" style="max-height: none;">
+            <b>Bản chất:</b> Thu nạp Thiên Địa Linh Khí, giao cảm cùng tự nhiên, không ký sinh cướp bóc.<br><br>
+            • <b>Động Hàm:</b> Tích lũy linh khí, tẩy tủy phạt mao.<br>
+            • <b>Phá Khí:</b> Khí hóa thành cương, đả thông kinh mạch.<br>
+            • <b>Giao Cảm:</b> Cảm ứng đất trời, thiên nhân hợp nhất.<br>
+            • <b>Cử Hà:</b> Đằng vân giá vũ, khí hóa khói sương bay lượn.<br>
+            • <b>Thuần Dương:</b> Linh khí chuyển hóa thành Thuần Dương Chi Khí, dập tắt âm tà.<br>
+            • <b>Phi Thăng:</b> Đắc đạo thành Tiên, tiêu dao vạn giới.
+          </div>
+        </div>
+
+        <div class="script-card">
+          <div class="script-title" style="color: #f87171;">🩸 2. Lục Bí Na Pháp (Bẫy Ký Sinh Bỉ Ngạn)</div>
+          <div class="script-content-box" style="max-height: none;">
+            <b>Bản chất:</b> Mở Động Thiên trong cơ thể để mượn sức mạnh từ Tiên Giới/Bỉ Ngạn, nhưng thực chất là nuôi lớn "dược thảo" cho Tiên nhân gặt hái.<br><br>
+            • <b>Nê Hoàn Bí Tàng:</b> Tăng cường hồn phách, mở rộng thần thức.<br>
+            • <b>Hoàng Đình Bí Tàng:</b> Tụ nạp nguyên khí, kéo dài thọ nguyên.<br>
+            • <b>Ngọc Trì Bí Tàng:</b> Sinh sôi tinh huyết cuồn cuộn.<br>
+            • <b>Ngọc Phủ Bí Tàng:</b> Cường hóa khí tức, bộc phát nội lực.<br>
+            • <b>Dũng Tuyền Bí Tàng:</b> Cung cấp sinh cơ bất tận từ lòng bàn chân.<br>
+            • <b>Giáng Cung Bí Tàng:</b> Thần hỏa cháy rực, đốt cháy chướng ngại.
+          </div>
+        </div>
+
+        <div class="script-card">
+          <div class="script-title" style="color: var(--gold-primary);">⚡ 3. Đạo Cảnh Tối Cao & Bỉ Ngạn</div>
+          <div class="script-content-box" style="max-height: none;">
+            <b>Trật tự quyền lực tối thượng:</b><br><br>
+            • <b>Thiên Thần & Địa Cổ Thần:</b> Thần linh do hương hỏa và thiên địa diễn hóa.<br>
+            • <b>Tiên Nhân & Tiên Vương:</b> Kẻ nắm giữ Đạo Pháp của Cửu Thiên Tiên Giới.<br>
+            • <b>Đạo Cảnh (Cửu Trọng Thiên):</b> Thấu triệt Đạo Khuy, Đạo Luân, Đạo Vực.<br>
+            • <b>Bỉ Ngạn Cổ Thần:</b> Các thế lực siêu việt nắm giữ bản đồ thu hoạch đa vũ trụ.<br>
+            • <b>Bất Hủ & Đạo Chủ:</b> Siêu thoát khỏi dòng sông thời gian.<br>
+            • <b>Hỗn Độn Cảnh:</b> Bản thể tối thượng dung hợp vạn đạo, vĩnh hằng bất diệt.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Modal Chi Tiết Hồi Truyện -->
+  <div class="modal-overlay" id="episode-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Tiêu Đề Hồi</h3>
+        <button class="modal-close" id="modal-close-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body-content">
+        <!-- Nội dung modal -->
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
